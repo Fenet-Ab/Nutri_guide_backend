@@ -17,21 +17,13 @@ settings = get_settings()
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Startup and shutdown logic"""
-    # ── Startup ──────────────────────────────────────
     print(f"🚀 Starting {settings.app_name} [{settings.app_env}]")
 
-    # Create all DB tables (use Alembic migrations in production)
     Base.metadata.create_all(bind=engine)
     print("✅ Database tables ready")
 
-    # Seed vector store with food data
-    from backend.data.seed import seed_vector_store
-    seed_vector_store()
+    yield
 
-    yield  # app is running
-
-    # ── Shutdown ─────────────────────────────────────
     print(f"🛑 Shutting down {settings.app_name}")
 
 
